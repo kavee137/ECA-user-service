@@ -2,7 +2,7 @@ spring:
   application:
     name: user-service
   config:
-    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
+    import: "configserver:"
   datasource:
     url: jdbc:mysql://104.154.177.34:3306/userdb?useSSL=true&requireSSL=true&useInformationSchema=false
     username: root
@@ -26,6 +26,8 @@ cloud:
           - Path=/auth/**
         filters:
           - StripPrefix=1
+  config:
+    uri: http://config.platform:8888
 
 server:
   port: 8081
